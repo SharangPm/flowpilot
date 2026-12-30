@@ -71,3 +71,9 @@ export function runDueAudits() {
   const due = [...db.websites.values()].filter((w) => !w.paused && w.nextRunAt && new Date(w.nextRunAt) <= new Date());
   return due.map((w) => enqueueRun(w, 'schedule', `${w.id}:schedule:${w.nextRunAt}`));
 }
+// Serverless support: Vercel freezes the function after the response, so
+// api/index.js passes this promise to waitUntil() to let the queue drain.
+export async function whenQueueIdle(timeoutMs = 55000) {
+  const start = Date.now();
+  while ((queue.length || processing) && Date.now() - start < timeoutMs) await sleep(250);
+}

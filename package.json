@@ -1,1 +1,24 @@
-{"description":"FlowPilot — subscription SaaS that audits your website on a schedule and turns the report into AI improvement suggestions. MERN stack.","devDependencies":{"concurrently":"^9.1.0"},"engines":{"node":">=18"},"name":"flowpilot","private":true,"scripts":{"build":"npm run build --prefix client","dev":"concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"","install:all":"npm install && npm install --prefix server && npm install --prefix client","lint":"node --check server/src/app.js && node --check server/src/audit.js && node --check server/src/auth.js","start":"npm start --prefix server","test":"npm test --prefix server"},"type":"module","version":"1.0.0"}
+{
+  "description": "FlowPilot \u2014 subscription SaaS that audits your website on a schedule and turns the report into AI improvement suggestions. MERN stack.",
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "flowpilot",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix client",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "lint": "node --check server/src/app.js && node --check server/src/audit.js && node --check server/src/auth.js",
+    "start": "npm start --prefix server",
+    "test": "npm test --prefix server"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "dependencies": {
+    "@vercel/functions": "^2.0.0"
+  }
+}
